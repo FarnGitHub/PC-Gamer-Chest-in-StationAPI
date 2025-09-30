@@ -9,9 +9,9 @@ import net.minecraft.block.entity.SignBlockEntity;
 import net.minecraft.block.material.Material;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.World;
 import net.modificationstation.stationapi.api.event.init.InitFinishedEvent;
-import net.modificationstation.stationapi.api.event.world.WorldEvent;
 import net.modificationstation.stationapi.api.util.Namespace;
 import net.modificationstation.stationapi.api.util.Null;
 import net.modificationstation.stationapi.api.mod.entrypoint.Entrypoint;
@@ -70,6 +70,10 @@ public class PCGChest {
 
             for(int i7 = 0; i7 < 7; ++i7) {
                 chestSecret.setStack(gunPowderRand.nextInt(27), new ItemStack(Item.GUNPOWDER, gunPowderRand.nextInt(10) + 1));
+            }
+
+            if(FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER) {
+                MinecraftServer.LOGGER.info("PCG Chest generate at X:" + chestX + " Z:" + chestZ);
             }
         } catch (RuntimeException e) {
             PCGChest.LOGGER.error(e.getMessage());
