@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "pcg_chest",
+  "version": "${version}",
+  "name": "PC Gamer's chests",
+  "description": "Add a starter chest from b1.3-PCGamer Demo",
+  "authors": [
+    "farnfarn02"
+  ],
+  "license": "MIT",
+  "icon": "pcg_chest_icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "stationapi:event_bus": [
+      "farn.pcg_chest.PCGChest"
+    ],
+    "gcapi3": [
+      "farn.pcg_chest.GCAPIConfig"
+    ]
+  },
+  "mixins": [
+    "pcg.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "1.0.0-beta.7.3"
+  }
+}
