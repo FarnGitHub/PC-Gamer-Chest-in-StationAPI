@@ -3,11 +3,8 @@
   "minVersion": "0.8",
   "package": "farn.pcg_chest.mixin",
   "compatibilityLevel": "JAVA_17",
-  "client": [
-    "SingleplayerHook"
-  ],
-  "server": [
-    "MultiplayerHook"
+  "mixins": [
+    "WorldMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -15,9 +15,10 @@
       "farn.pcg_chest.PCGChest"
     ],
     "gcapi3": [
-      "farn.pcg_chest.GCAPIConfig"
+      "farn.pcg_chest.compat.PCGChestConfig"
     ]
   },
+  "stationapi:verify_client" : false,
   "mixins": [
     "pcg.mixins.json"
   ],
