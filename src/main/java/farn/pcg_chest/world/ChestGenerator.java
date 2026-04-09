@@ -22,7 +22,6 @@ public class ChestGenerator {
 
     public static BlockPos generate(World world) {
         try {
-            Random gunPowderRand = new Random(19L);
             int chestX = world.getSpawnPos().x - 2;
             int chestZ = world.getSpawnPos().z - 2;
             int chestY = getTopHeight(chestX, chestZ, world);
@@ -47,9 +46,14 @@ public class ChestGenerator {
             largeChest2.setStack(26, new ItemStack(Item.COMPASS, 3));
 
             if(PCGChest.isSecretChest()) {
-                ChestBlockEntity chestSecret = genChest(world, chestX, chestY - 4, chestZ, 0);
+                Random gunPowderRand = new Random(19L);
+                ChestBlockEntity chestSecret  = genChest(world, chestX, chestY - 4, chestZ, 0);
                 for(int index = 0; index < 7; ++index)
-                    chestSecret.setStack(gunPowderRand.nextInt(27), new ItemStack(Item.GUNPOWDER, gunPowderRand.nextInt(10) + 1));
+                    chestSecret.setStack(
+                            gunPowderRand.nextInt(27),
+                            new ItemStack(Item.GUNPOWDER,
+                            gunPowderRand.nextInt(10) + 1)
+                    );
             }
 
             PCGChest.LOGGER.info("Generate PC Gamer's Chest at XYZ:{}/{}/{}", chestX, chestY, chestZ);
@@ -78,23 +82,17 @@ public class ChestGenerator {
         world.setBlock(x, y, z, Block.SIGN.id);
         if(!(world.getBlockEntity(x, y, z) instanceof SignBlockEntity sign)) return;
 
-        if(FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER) {
-            sign.texts[0] = "Have stuff!";
-            sign.texts[1] = "/PC Gamer";
-            sign.texts[2] = "Right click";
-            sign.texts[3] = "to open";
-        } else {
-            sign.texts[0] = "Have some stuff!";
-            sign.texts[1] = "/ PC Gamer";
-            sign.texts[2] = "p.s. Right click";
-            sign.texts[3] = "to open!";
-        }
+        //cut some part of text a bit to not make it crash on server
+        sign.texts[0] = "Have some stuff";
+        sign.texts[1] = "/ PC Gamer";
+        sign.texts[2] = "p.s Right click";
+        sign.texts[3] = "to open!";
 
         Block beneath = Block.BLOCKS[world.getBlockId(x, y-1, z)];
         if(beneath != null && !beneath.material.isSolid())
             world.setBlock(x, y - 1, z, Block.GRASS_BLOCK.id);
 
-        if(FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER) {
+        if(isServerSide()) {
             sign.markDirty();
             sign.world.blockUpdateEvent(sign.x, sign.y, sign.z);
         }
@@ -108,5 +106,9 @@ public class ChestGenerator {
 
     private static int clamp(int value, World world) {
         return Math.min(Math.max(value, world.getBottomY()), world.getTopY());
+    }
+
+    private static boolean isServerSide() {
+        return FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER;
     }
 }

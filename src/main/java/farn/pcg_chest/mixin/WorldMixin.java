@@ -12,7 +12,7 @@ import static farn.pcg_chest.world.ChestGenerator.*;
 public class WorldMixin {
 
     @Inject(method="prepareWeather", at = @At("TAIL"))
-    public void hookCreateChest(CallbackInfo ci) {
+    public void pcg_chest_initWorld(CallbackInfo ci) {
         World world = (World)(Object)this;
         if(spawnable(world)) generate(world);
     }

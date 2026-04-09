@@ -1,6 +1,6 @@
 package farn.pcg_chest;
 
-import farn.pcg_chest.compat.PCGChestConfig;
+import farn.pcg_chest.compat.Config;
 import farn.pcg_chest.compat.RegenCommand;
 import net.fabricmc.loader.api.FabricLoader;
 import net.mine_diver.unsafeevents.listener.EventListener;
@@ -33,26 +33,26 @@ public class PCGChest {
 
     public static boolean isSecretChest() {
         if(hasGCAPI)
-            return PCGChestConfig.instance.secretChest;
+            return Config.get.secretChest;
         return true;
     }
 
     public static boolean isEnabled() {
         if(hasGCAPI)
-            return PCGChestConfig.instance.largeChest;
+            return Config.get.largeChest;
         return true;
     }
 
     public static int getMaximumHeight(@Nullable World world) {
         int maxHeight = world != null ? world.getTopY() : 128;
-        if(hasGCAPI && !PCGChestConfig.instance.stapiHighLimit)
-            return PCGChestConfig.instance.maxHeight;
+        if(hasGCAPI && !Config.get.stapiHighLimit)
+            return Config.get.maxHeight;
         return maxHeight;
     }
 
     public static int getMinimumHeight() {
         if(hasGCAPI)
-            return PCGChestConfig.instance.minHeight;
+            return Config.get.minHeight;
         return 63;
     }
 

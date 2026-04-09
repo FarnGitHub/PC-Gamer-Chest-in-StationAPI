@@ -3,12 +3,12 @@ package farn.pcg_chest.compat;
 import net.glasslauncher.mods.gcapi3.api.ConfigEntry;
 import net.glasslauncher.mods.gcapi3.api.ConfigRoot;
 
-public class PCGChestConfig {
+public class Config {
 
     @ConfigRoot(value = "pcg", visibleName = "PC Gamer Chest Setting")
-    public static final Config instance = new Config();
+    public static final Inst get = new Inst();
 
-    public static class Config {
+    public static class Inst {
 
         @ConfigEntry(name = "Enabled", description = "Note: Doesn't stop it from generate if using RetroCommand's command to generate")
         public Boolean largeChest = true;
@@ -24,6 +24,5 @@ public class PCGChestConfig {
 
         @ConfigEntry(name = "Default Maximum Height", description = "Use StationAPI's World height limit")
         public Boolean stapiHighLimit = true;
-
     }
 }

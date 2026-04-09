@@ -24,7 +24,7 @@ public class RegenCommand implements Command {
 
     @Override
     public String name() {
-        return "pcg_regen";
+        return "pcgc_regen";
     }
 
     public static void register() {

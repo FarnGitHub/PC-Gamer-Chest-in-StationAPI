@@ -15,7 +15,7 @@
       "farn.pcg_chest.PCGChest"
     ],
     "gcapi3": [
-      "farn.pcg_chest.compat.PCGChestConfig"
+      "farn.pcg_chest.compat.Config"
     ]
   },
   "stationapi:verify_client" : false,
